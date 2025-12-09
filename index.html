@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pattern Generator Website</title>
+<style>
+    body{
+        background:#0b0f19;
+        color:white;
+        font-family:Arial;
+        text-align:center;
+        padding:30px;
+    }
+    .container{
+        width:600px;
+        margin:auto;
+        background:#1a2333;
+        padding:20px;
+        border-radius:10px;
+    }
+    select, input{
+        padding:10px;
+        width:80%;
+        margin:10px;
+        border:none;
+        border-radius:5px;
+    }
+    button{
+        background:#4CAF50;
+        color:white;
+        padding:12px 20px;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:16px;
+    }
+    pre{
+        background:#000;
+        padding:20px;
+        border-radius:8px;
+        text-align:left;
+        white-space:pre;
+        overflow:auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⭐ Pattern Generator Website</h2>
+
+    <select id="patternType">
+        <option value="rat">Right Triangle</option>
+        <option value="rrat">Reverse Right Triangle</option>
+        <option value="rlat">Reverse Left Triangle</option>
+        <option value="lat">Left Triangle</option>
+        <option value="pyd">Pyramid</option>
+        <option value="rpyd">Reverse Pyramid</option>
+        <option value="dm">Diamond</option>
+        <option value="all">All Patterns</option>
+    </select>
+
+    <input type="number" id="size" placeholder="Enter Size">
+
+    <button onclick="generate()">Generate Pattern</button>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+// ---------------- Pattern Functions ----------------
+function rightTriangle(n){
+    let s="--- Right Angle Triangle ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="* ".repeat(i+1)+"\n";
+    }
+    return s+"\n";
+}
+
+function reverseRight(n){
+    let s="--- Reverse Right Angle Triangle ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="* ".repeat(n-i)+"\n";
+    }
+    return s+"\n";
+}
+
+function reverseLeft(n){
+    let s="--- Reverse Left Angle Triangle ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(i+1)+"* ".repeat(n-i)+"\n";
+    }
+    return s+"\n";
+}
+
+function leftTriangle(n){
+    let s="--- Left Angle Triangle ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(n-i)+"* ".repeat(i+1)+"\n";
+    }
+    return s+"\n";
+}
+
+function pyramid(n){
+    let s="--- Pyramid ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(n-i)+"* ".repeat(i+1)+"* ".repeat(i)+"\n";
+    }
+    return s+"\n";
+}
+
+function reversePyramid(n){
+    let s="--- Reverse Pyramid ---\n\n";
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(i+1)+"* ".repeat(n-i)+"* ".repeat(n-i-1)+"\n";
+    }
+    return s+"\n";
+}
+
+function diamond(n){
+    let s="--- Diamond ---\n\n";
+    
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(n-i)+"* ".repeat(i+1)+"* ".repeat(i)+"\n";
+    }
+    for(let i=0;i<n;i++){
+        s+="  ".repeat(i+1)+"* ".repeat(n-i)+"* ".repeat(n-i-1)+"\n";
+    }
+    return s+"\n";
+}
+
+// ---------------- Main Generator ----------------
+function generate(){
+    let type=document.getElementById("patternType").value;
+    let size=parseInt(document.getElementById("size").value);
+    let output="";
+
+    if(isNaN(size) || size<=0){
+        document.getElementById("output").innerText="⚠ Enter a valid size";
+        return;
+    }
+
+    if(type=="rat") output+=rightTriangle(size);
+    else if(type=="rrat") output+=reverseRight(size);
+    else if(type=="rlat") output+=reverseLeft(size);
+    else if(type=="lat") output+=leftTriangle(size);
+    else if(type=="pyd") output+=pyramid(size);
+    else if(type=="rpyd") output+=reversePyramid(size);
+    else if(type=="dm") output+=diamond(size);
+    else if(type=="all"){
+        output+=rightTriangle(size);
+        output+=reverseRight(size);
+        output+=reverseLeft(size);
+        output+=leftTriangle(size);
+        output+=pyramid(size);
+        output+=reversePyramid(size);
+        output+=diamond(size);
+    }
+
+    document.getElementById("output").innerText=output;
+}
+</script>
+
+</body>
+</html>
